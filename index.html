@@ -1,0 +1,737 @@
+<!-- JCV Photography. Photos go in images/. Category prefix sets the gallery; add "via-alpina" to a filename to also show it on the Via Alpina page. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JCV Photography — Jesse Cases Villablanca</title>
+<meta name="description" content="Landscape, astro and aerial photography by Jesse Cases Villablanca. Fine-art prints available.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%230a0b0d'/%3E%3Cpath%20d='M10%2048%20L26%2022%20L34%2034%20L41%2026%20L54%2048%20Z'%20fill='%23c9a86a'/%3E%3Ccircle%20cx='45'%20cy='16'%20r='4'%20fill='%23c9a86a'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://efficientlyjesse.github.io/jcv-photography/">
+<meta property="og:title" content="JCV Photography">
+<meta property="og:description" content="Landscape, astro and aerial photography by Jesse Cases Villablanca.">
+<meta property="og:image" content="https://efficientlyjesse.github.io/jcv-photography/images/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="JCV Photography">
+<meta name="twitter:description" content="Landscape, astro and aerial photography by Jesse Cases Villablanca.">
+<meta name="twitter:image" content="https://efficientlyjesse.github.io/jcv-photography/images/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0b0d;
+    --bg-soft:#101216;
+    --text:#ece9e3;
+    --muted:#8c8f96;
+    --line:rgba(255,255,255,.09);
+    --accent:#c9a86a;
+    --accent-dim:#9c8350;
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--text);font-family:var(--sans);
+    font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  .kicker{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:400}
+  .hero-brand{font-size:2.25rem;letter-spacing:.12em;font-weight:500}
+
+  /* ---------- LOADING SPLASH ---------- */
+  #splash{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,visibility .7s}
+  #splash.hide{opacity:0;visibility:hidden}
+  .splash-brand{font-family:var(--serif);font-size:1.9rem;letter-spacing:.14em;color:var(--accent);animation:pulse 1.5s ease-in-out infinite}
+  .splash-brand b{color:var(--accent)}
+  @keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+  /* ---------- FILM GRAIN + VIGNETTE ---------- */
+  .vignette{position:fixed;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.4))}
+  .grain{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-size:200px 200px;
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23n)'/%3E%3C/svg%3E")}
+
+  /* ---------- BACK TO TOP ---------- */
+  #toTop{position:fixed;right:26px;bottom:26px;z-index:70;width:44px;height:44px;border:1px solid var(--line);background:rgba(16,18,22,.82);backdrop-filter:blur(8px);color:var(--accent);cursor:pointer;opacity:0;visibility:hidden;transition:.35s;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+  #toTop.show{opacity:1;visibility:visible}
+  #toTop:hover{background:var(--accent);color:#0a0b0d;border-color:var(--accent)}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 38px;transition:background .4s ease,padding .4s ease,border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{background:rgba(10,11,13,.82);backdrop-filter:blur(14px);padding:14px 38px;border-bottom:1px solid var(--line)}
+  .brand{font-family:var(--serif);font-size:1.5rem;letter-spacing:.04em;cursor:pointer}
+  .brand b{color:var(--accent);font-weight:600}
+  nav{display:flex;align-items:center;gap:30px}
+  nav button{
+    background:none;border:none;color:var(--text);font-family:var(--sans);
+    font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;font-weight:400;
+    cursor:pointer;opacity:.75;transition:opacity .25s,color .25s;position:relative;padding:4px 0;
+  }
+  nav button:hover,nav button.active{opacity:1;color:var(--accent)}
+  nav button.active::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--accent)}
+  .ig{display:inline-flex;width:18px;height:18px;opacity:.8;transition:opacity .25s,transform .25s}
+  .ig:hover{opacity:1;transform:translateY(-1px)}
+  .menu-btn{display:none;background:none;border:none;color:var(--text);cursor:pointer}
+
+  /* ---------- PAGES ---------- */
+  .page{display:none;animation:fade .6s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 38px}
+  .section-pad{padding:120px 0 90px}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;height:100vh;min-height:620px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+  .hero .bg{position:absolute;inset:0;z-index:0}
+  .hero .bg img{animation:kenburns 22.2s ease-out forwards;animation-play-state:paused}
+  .hero .bg::after{content:"";position:absolute;inset:0;opacity:1;animation:overlayIn 2.9s ease forwards;animation-play-state:paused;
+    background:radial-gradient(ellipse at center,rgba(10,11,13,.25),rgba(10,11,13,.82) 75%),linear-gradient(to bottom,rgba(10,11,13,.4),rgba(10,11,13,.15) 40%,rgba(10,11,13,.95))}
+  .hero-inner{position:relative;z-index:4;padding:0 24px;max-width:880px}
+  .hero-inner > *{opacity:0;animation:fadeUp .9s ease forwards;animation-play-state:paused}
+  .hero-inner .hero-brand{animation-delay:1.55s}
+  .hero-inner h1{animation-delay:1.85s}
+  .hero-inner p{animation-delay:2.25s}
+  .hero-inner .hero-btns{animation-delay:2.6s}
+  body.ready .hero .bg img,body.ready .hero .bg::after,body.ready .hero-inner > *{animation-play-state:running}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+  @keyframes overlayIn{0%{opacity:.4}57%{opacity:.4}100%{opacity:1}}
+  @keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.13)}}
+  .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.5rem,6vw,5rem);line-height:1.08;margin:18px 0 22px;letter-spacing:.01em}
+  .hero p{color:var(--muted);font-size:1.05rem;max-width:560px;margin:0 auto 36px}
+  .hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 30px;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--accent);color:var(--accent);transition:.3s;cursor:pointer;background:none;font-family:var(--sans)}
+  .btn:hover{background:var(--accent);color:#0a0b0d}
+  .btn.solid{background:var(--accent);color:#0a0b0d}
+  .btn.solid:hover{background:var(--accent-dim);border-color:var(--accent-dim)}
+  .scroll-cue{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);z-index:4;color:var(--muted);font-size:.68rem;letter-spacing:.25em;text-transform:uppercase;animation:bob 2.2s infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0);opacity:.5}50%{transform:translate(-50%,8px);opacity:1}}
+
+  /* ---------- FEATURED ---------- */
+  .feat-head{text-align:center;margin-bottom:48px}
+  .feat-head h2{font-family:var(--serif);font-size:2.6rem;font-weight:500;margin-top:12px}
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .feat-grid .tile:first-child{grid-row:span 2}
+
+  /* ---------- TILES / GALLERY ---------- */
+  .tile{position:relative;overflow:hidden;cursor:pointer;background:linear-gradient(135deg,#181b21,#0c0d10);aspect-ratio:3/2}
+  .tile.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .tile.reveal.revealed{opacity:1;transform:none}
+  .feat-grid .tile:first-child{aspect-ratio:auto;min-height:100%}
+  .tile::before{content:"JCV";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.6rem;color:rgba(255,255,255,.08);letter-spacing:.2em;z-index:0}
+  .tile img{position:relative;z-index:1;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .3s}
+  .tile:hover img{transform:scale(1.07)}
+  .tile .cap{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;padding:18px;
+    background:linear-gradient(to top,rgba(8,9,11,.85),transparent 55%);opacity:0;transition:opacity .35s}
+  .tile:hover .cap{opacity:1}
+  .tile .cap span{font-family:var(--serif);font-size:1.15rem;letter-spacing:.02em}
+
+  .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:30px 0 44px}
+  .filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 20px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.25s;font-family:var(--sans)}
+  .filters button:hover{color:var(--text);border-color:rgba(255,255,255,.25)}
+  .filters button.active{background:var(--accent);border-color:var(--accent);color:#0a0b0d}
+  .gallery-grid{columns:3;column-gap:14px}
+  .gallery-grid .tile{display:inline-block;width:100%;margin-bottom:14px;aspect-ratio:auto}
+  .gallery-grid .tile img{height:auto}
+  .g-tall{min-height:380px}.g-short{min-height:240px}
+
+  .page-head{text-align:center;margin-bottom:8px}
+  .page-head h2{font-family:var(--serif);font-size:2.8rem;font-weight:500;margin-top:10px}
+  .page-head p{color:var(--muted);max-width:560px;margin:14px auto 0}
+
+  /* ---------- LIGHTBOX ---------- */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(6,7,9,.96);display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px)}
+  .lb.open{display:flex;animation:fade .3s}
+  .lb img{max-width:88vw;max-height:76vh;width:auto;height:auto;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lb-info{position:absolute;bottom:22px;left:0;right:0;text-align:center;padding:0 20px;z-index:2}
+  .lb-shield{position:absolute;inset:0;z-index:1}
+  .tile .shield{position:absolute;inset:0;z-index:3;cursor:pointer}
+  .lb-cap{color:var(--muted);font-family:var(--serif);font-size:1.2rem;letter-spacing:.03em}
+  .lb-buy{display:inline-block;margin-top:10px;color:var(--accent);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--accent);padding:8px 18px;transition:.25s;cursor:pointer}
+  .lb-buy:hover{background:var(--accent);color:#0a0b0d}
+  .lb-close,.lb-nav{position:absolute;background:none;border:none;color:var(--text);cursor:pointer;opacity:.7;transition:.25s;z-index:2}
+  .lb-close:hover,.lb-nav:hover{opacity:1;color:var(--accent)}
+  .lb-close{top:24px;right:30px;font-size:2rem;line-height:1}
+  .lb-nav{top:50%;transform:translateY(-50%);font-size:2.6rem;padding:20px}
+  .lb-prev{left:14px}.lb-next{right:14px}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:.8fr 1fr;gap:60px;align-items:center}
+  .about-portrait{aspect-ratio:4/5;overflow:hidden;background:linear-gradient(135deg,#181b21,#0c0d10)}
+  .about-text h2{font-family:var(--serif);font-size:3rem;font-weight:500;margin:14px 0 20px}
+  .about-text p{color:#c3c1bb;margin-bottom:18px;font-size:1.05rem}
+  .about-text .ig-line{display:inline-flex;align-items:center;gap:8px;margin-top:10px;color:var(--accent)}
+
+  /* ---------- CONTACT FORM ---------- */
+  .contact-wrap{max-width:680px;margin:96px auto 0;text-align:center}
+  .contact-h{font-family:var(--serif);font-size:2.4rem;font-weight:500;margin:10px 0 12px}
+  .contact-sub{color:var(--muted);margin-bottom:34px}
+  .contact-form{text-align:left}
+  .cf-row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .contact-form input,.contact-form textarea{width:100%;flex:1;min-width:200px;background:var(--bg-soft);border:1px solid var(--line);color:var(--text);font-family:var(--sans);font-size:.95rem;padding:14px 16px;transition:border-color .25s}
+  .contact-form textarea{margin-bottom:20px;resize:vertical}
+  .contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent)}
+  .contact-form .hp{display:none}
+  .contact-form button{width:100%;cursor:pointer}
+  .cf-status{margin-top:16px;font-size:.9rem;text-align:center;min-height:1.2em}
+  .cf-status.ok{color:var(--accent)}
+  .cf-status.err{color:#e0796b}
+  .prints-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:940px;margin:0 auto 20px}
+  .prints-item{border:1px solid var(--line);background:var(--bg-soft);padding:26px 24px}
+  .prints-item h4{font-family:var(--serif);font-size:1.3rem;font-weight:500;margin-bottom:8px;color:var(--text)}
+  .prints-item p{color:var(--muted);font-size:.92rem;line-height:1.55}
+
+  /* ---------- FUNDRAISERS ---------- */
+  .fund-hero{text-align:center;max-width:680px;margin:0 auto 56px}
+  .fund-hero h2{font-family:var(--serif);font-size:3rem;font-weight:500;margin:14px 0 18px}
+  .fund-hero p{color:#c3c1bb;font-size:1.08rem}
+  .fund-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .fund-card{background:var(--bg-soft);border:1px solid var(--line);overflow:hidden;transition:.35s;display:flex;flex-direction:column;cursor:pointer}
+  .fund-card:hover{border-color:rgba(201,168,106,.45);transform:translateY(-4px)}
+  .fund-card .img{aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#181b21,#0c0d10)}
+  .fund-card .img img{transition:transform .8s}
+  .fund-card:hover .img img{transform:scale(1.06)}
+  .fund-body{padding:28px 28px 32px;display:flex;flex-direction:column;flex:1}
+  .fund-body h3{font-family:var(--serif);font-size:1.7rem;font-weight:500;margin-bottom:10px}
+  .fund-body p{color:var(--muted);font-size:.96rem;margin-bottom:20px;flex:1}
+  .fund-actions{display:flex;gap:12px}
+  .btn.sm{padding:10px 22px;font-size:.72rem}
+
+  /* Graphic panel for the Movember card (uses images/movember-mo.png, painted amber) */
+  .fund-graphic{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--accent);
+    background:radial-gradient(ellipse at center,#16181e,#0a0b0d 80%);position:relative;overflow:hidden}
+  .fund-graphic::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(201,168,106,.10),transparent 60%)}
+  .fund-graphic .mo-mark{position:relative;width:min(62%,240px);height:112px;background:var(--accent);
+    -webkit-mask:url(images/movember-mo.png) center/contain no-repeat;
+    mask:url(images/movember-mo.png) center/contain no-repeat;
+    filter:drop-shadow(0 8px 22px rgba(201,168,106,.28))}
+  .fund-graphic .mo-tag{position:relative;font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- VIA ALPINA PAGE ---------- */
+  .va-banner{position:relative;height:56vh;min-height:360px;display:flex;align-items:flex-end;overflow:hidden}
+  .va-banner .bg{position:absolute;inset:0;z-index:0}
+  .va-banner .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,11,13,.96),rgba(10,11,13,.3) 62%,rgba(10,11,13,.5))}
+  .va-banner-inner{position:relative;z-index:2;max-width:1240px;margin:0 auto;width:100%;padding:0 38px 46px}
+  .va-banner h2{font-family:var(--serif);font-size:clamp(2.4rem,5vw,4rem);font-weight:500;line-height:1.05;margin:12px 0 8px}
+  .va-banner p{color:#c3c1bb;font-size:1.1rem;max-width:640px}
+  .va-map{position:absolute;right:24px;bottom:22px;z-index:3;width:min(34%,300px);height:auto;object-fit:contain;border-radius:5px;box-shadow:0 6px 20px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.12)}
+  .va-stats{display:flex;flex-wrap:wrap;gap:14px;margin:44px 0 10px}
+  .va-stat{flex:1;min-width:170px;border:1px solid var(--line);background:var(--bg-soft);padding:22px 24px}
+  .va-stat .k{font-family:var(--serif);font-size:1.7rem;color:var(--accent);line-height:1.15}
+  .va-stat .l{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+  .va-body{max-width:720px;margin:44px 0 10px}
+  .va-body p{color:#c3c1bb;font-size:1.06rem;margin-bottom:18px}
+  .va-cta{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0 4px}
+  .va-section-title{font-family:var(--serif);font-size:2.1rem;font-weight:500;margin:0 0 26px;text-align:center}
+  .va-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+
+  /* ---------- FOOTER ---------- */
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:48px 38px;text-align:center;color:var(--muted);position:relative;z-index:1}
+  footer .brand{display:inline-block;margin-bottom:14px;color:var(--accent)}
+  footer .links{display:flex;gap:24px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+  footer .links button{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;transition:.25s}
+  footer .links button:hover{color:var(--accent)}
+  footer small{font-size:.72rem;opacity:.6;letter-spacing:.05em}
+  .placeholder-note{font-size:.7rem;opacity:.45;margin-top:14px}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:860px){
+    .feat-grid,.gallery-grid{grid-template-columns:1fr 1fr}
+    .gallery-grid{columns:2}
+    .about-grid{grid-template-columns:1fr;gap:34px}
+    .fund-grid{grid-template-columns:1fr}
+    .va-banner-inner{padding-left:24px;padding-right:24px}
+    .va-map{width:44%;right:14px;bottom:14px}
+    nav{position:fixed;top:0;right:-100%;height:100vh;width:74%;max-width:300px;flex-direction:column;align-items:flex-start;justify-content:center;gap:28px;background:rgba(10,11,13,.97);backdrop-filter:blur(16px);padding:40px;transition:right .4s ease;border-left:1px solid var(--line)}
+    nav.open{right:0}
+    .menu-btn{display:block;z-index:60}
+    header{padding:18px 24px}
+    header.scrolled{padding:14px 24px}
+    .wrap{padding:0 24px}
+  }
+  @media(max-width:520px){
+    .feat-grid,.gallery-grid{grid-template-columns:1fr;columns:1}
+    .feat-grid .tile:first-child{grid-row:auto}
+    .va-map{width:50%;right:10px;bottom:10px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .hero .bg img,.hero .bg::after,.hero-inner>*{animation:none!important;opacity:1!important;transform:none!important}
+    .tile.reveal{opacity:1!important;transform:none!important}
+  }
+</style>
+
+<div id="splash"><div class="splash-brand">JCV<b>.</b> Photography</div></div>
+
+<header id="hdr">
+  <div class="brand" onclick="go('home')">JCV<b>.</b> Photography</div>
+  <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+  </button>
+  <nav id="nav">
+    <button data-nav="home" class="active" onclick="go('home')">Home</button>
+    <button data-nav="galleries" onclick="go('galleries')">Galleries</button>
+    <button data-nav="about" onclick="go('about')">About</button>
+    <button data-nav="fundraisers" onclick="go('fundraisers')">Fundraisers</button>
+    <button data-nav="prints" onclick="go('prints')">Prints</button>
+    <a class="ig" href="https://www.instagram.com/jesselcv/" target="_blank" rel="noopener" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+    </a>
+  </nav>
+</header>
+
+<!-- HOME -->
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="bg"><img src="images/hero.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=2000&q=80'" alt=""></div>
+    <div class="hero-inner">
+      <span class="kicker hero-brand">JCV Photography</span>
+      <h1>Mountains, stars, and the long walk between them</h1>
+      <p>Landscape, astro and aerial photography by Jesse Cases Villablanca.<br><span style="font-size:.85rem"><a href="mailto:jessecasesphoto@gmail.com" style="color:var(--accent)">For prints &amp; inquiries, email <span style="text-decoration:underline">jessecasesphoto@gmail.com</span></a></span></p>
+      <div class="hero-btns">
+        <button class="btn solid" onclick="go('galleries')">View Galleries</button>
+        <button class="btn" onclick="go('fundraisers')">Fundraisers</button>
+      </div>
+    </div>
+    <div class="scroll-cue">Scroll</div>
+  </div>
+
+  <div class="wrap section-pad">
+    <div class="feat-head">
+      <span class="kicker">Selected Work</span>
+      <h2>A few favourites</h2>
+    </div>
+    <div class="feat-grid" id="featGrid"></div>
+    <div style="text-align:center;margin-top:46px">
+      <button class="btn" onclick="go('galleries')">Explore all galleries</button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERIES -->
+<section class="page" id="galleries">
+  <div class="wrap section-pad">
+    <div class="page-head">
+      <span class="kicker">Galleries</span>
+      <h2>The Collection</h2>
+      <p>From alpine ridgelines to the stars above them — explore by collection.</p>
+      <p style="margin-top:10px;font-size:.95rem">See one you'd like on your wall?<br>For prints &amp; inquiries email <a href="mailto:jessecasesphoto@gmail.com" style="color:var(--accent)">jessecasesphoto@gmail.com</a>.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="about">
+  <div class="wrap section-pad">
+    <div class="about-grid">
+      <div class="about-portrait">
+        <img src="images/about.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80'" alt="Portrait">
+      </div>
+      <div class="about-text">
+        <span class="kicker">About</span>
+        <h2>Meet Jesse</h2>
+        <p>I'm a photographer with a deep pull toward the outdoors — mountain tops most of all — always chasing interesting, inspiring subjects for my camera and drone.</p>
+        <p>My favourite things to photograph are landscapes, nature and the Milky Way. I thrive on exploring new places and sharing their beauty so others can enjoy them too.</p>
+        <p>I walked the Via Alpina — a 1,918&nbsp;km (~1,190&nbsp;mile) trail across the Alps from Trieste, Italy to Monaco — raising money for men's mental health along the way. Wherever the trail led, the camera came too.</p>
+        <a class="ig-line" href="https://www.instagram.com/jesselcv/" target="_blank" rel="noopener">
+          <svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:18px;height:18px"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>
+          Follow @jesselcv
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNDRAISERS -->
+<section class="page" id="fundraisers">
+  <div class="wrap section-pad">
+    <div class="fund-hero">
+      <span class="kicker">Giving Back</span>
+      <h2>Photography with a purpose</h2>
+      <p>I walked the Via Alpina across the Alps to raise money for men's mental health and suicide prevention. All proceeds from prints sold from a fundraiser gallery are donated in full to mental health.</p>
+    </div>
+    <div class="fund-grid">
+      <div class="fund-card" onclick="go('via-alpina')">
+        <div class="img"><img src="images/alpina.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80'" alt=""></div>
+        <div class="fund-body">
+          <h3>The Via Alpina</h3>
+          <p>A 1,918&nbsp;km (~1,190&nbsp;mile) trek through the Alps, from Trieste, Italy to Monaco — one ridge, one sunrise, one frame at a time. All proceeds from photos sold during the walk went straight to men's mental health.</p>
+          <div class="fund-actions">
+            <button class="btn sm" onclick="go('via-alpina')">Read the story</button>
+          </div>
+        </div>
+      </div>
+      <div class="fund-card" onclick="go('via-alpina')">
+        <div class="fund-graphic" role="img" aria-label="Movember">
+          <div class="mo-mark"></div>
+          <span class="mo-tag">Mental health · Movember</span>
+        </div>
+        <div class="fund-body">
+          <h3>Movember</h3>
+          <p>The Via Alpina walk was a Movember fundraiser for men's health — mental health, depression awareness and suicide prevention. The mo's gone, but the cause and the donation page are still open.</p>
+          <div class="fund-actions">
+            <button class="btn sm" onclick="go('via-alpina')">Read the story</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIA ALPINA -->
+<section class="page" id="via-alpina">
+  <div class="va-banner">
+    <div class="bg"><img src="images/alpina.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=2000&q=80'" alt=""></div>
+    <div class="va-banner-inner">
+      <span class="kicker">Fundraiser Journey</span>
+      <h2>The Via Alpina</h2>
+      <p>1,918&nbsp;km on foot, across the Alps — from Trieste, Italy to Monaco.</p>
+    </div>
+    <img class="va-map" src="images/alpina-map.png" onerror="this.style.display='none'" alt="Via Alpina route map">
+  </div>
+  <div class="wrap">
+    <div class="va-stats">
+      <div class="va-stat"><div class="k">1,918 km</div><div class="l">Distance walked</div></div>
+      <div class="va-stat"><div class="k">Trieste → Monaco</div><div class="l">The route</div></div>
+      <div class="va-stat"><div class="k">Mental health and suicide prevention</div><div class="l">Why I walked</div></div>
+    </div>
+    <div class="va-body">
+      <p>The Via Alpina traces the Alps from the edge of the Adriatic to the shores of the Mediterranean. I walked it end to end — 1,918&nbsp;kilometres from Trieste, Italy to Monaco — with a camera and drone in the pack the whole way.</p>
+      <p>I did it to raise money for men's mental health and suicide prevention as part of Movember. Every print sold during the journey was donated in full — and the donation page is still open if you'd like to give.</p>
+      <p>These are some of the frames I brought back from the trail.</p>
+      <div class="va-cta">
+        <a class="btn solid donate-btn" href="#">Donate to Movember</a>
+        <button class="btn" onclick="go('fundraisers')">Back to Fundraisers</button>
+      </div>
+    </div>
+    <div class="section-pad" style="padding-top:26px">
+      <h3 class="va-section-title">Frames from the trail</h3>
+      <p style="text-align:center;color:var(--muted);max-width:640px;margin:0 auto 30px;font-size:.98rem">Proceeds from any print sold from this gallery are donated to Movember, in support of mental health. To order a print, email <a href="mailto:jessecasesphoto@gmail.com" style="color:var(--accent)">jessecasesphoto@gmail.com</a>.</p>
+      <div class="gallery-grid" id="vaGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRINTS & INQUIRIES -->
+<section class="page" id="prints">
+  <div class="wrap section-pad">
+    <div class="page-head">
+      <span class="kicker">Prints &amp; Inquiries</span>
+      <h2>Take a piece home</h2>
+      <p>Any image in the galleries can be made into a print. Tell me what you're after and I'll help you find the right piece, size and finish.</p>
+    </div>
+    <div class="prints-info">
+      <div class="prints-item"><h4>Custom sizes</h4><p>Prints come in a range of sizes — and if you need something specific for a wall, frame or space, just say so and I'll sort it.</p></div>
+      <div class="prints-item"><h4>Digital downloads</h4><p>Prefer a high-resolution file? Licensed digital downloads are available for personal use.</p></div>
+      <div class="prints-item"><h4>Licensing</h4><p>Editorial, commercial or other licensing — get in touch with the image and how you'd like to use it.</p></div>
+    </div>
+    <div class="contact-wrap" id="contact">
+      <span class="kicker">Get in touch</span>
+      <h2 class="contact-h">Send an inquiry</h2>
+      <p class="contact-sub">Let me know which image you're interested in (and the size or use you have in mind) — it lands straight in my inbox.</p>
+      <form id="contactForm" class="contact-form">
+        <input type="hidden" name="access_key" value="c1216be3-a212-4dbf-8a88-d4cc56e1243b">
+        <input type="hidden" name="subject" value="New inquiry from JCV Photography">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+        <div class="cf-row">
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="email" name="email" placeholder="Your email" required>
+        </div>
+        <textarea name="message" rows="5" placeholder="Which photo, and what you have in mind…" required></textarea>
+        <button type="submit" class="btn solid">Send inquiry</button>
+        <div class="cf-status" id="cfStatus"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+  <button class="lb-close" onclick="closeLb()">&times;</button>
+  <button class="lb-nav lb-prev" onclick="lbStep(-1)">&#8249;</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-shield" onclick="closeLb()"></div>
+  <button class="lb-nav lb-next" onclick="lbStep(1)">&#8250;</button>
+  <div class="lb-info">
+    <div class="lb-cap" id="lbCap"></div>
+    <a class="lb-buy" id="lbBuy" href="#">Order a print &rarr;</a>
+  </div>
+</div>
+
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">&uarr;</button>
+<div class="vignette"></div>
+<div class="grain"></div>
+
+<footer>
+  <div class="brand">JCV<b>.</b> Photography</div>
+  <div class="links">
+    <button onclick="go('home')">Home</button>
+    <button onclick="go('galleries')">Galleries</button>
+    <button onclick="go('about')">About</button>
+    <button onclick="go('fundraisers')">Fundraisers</button>
+  </div>
+  <div style="margin:2px 0 14px"><a href="mailto:jessecasesphoto@gmail.com" style="color:var(--accent);font-size:.8rem;letter-spacing:.06em">Prints &amp; inquiries — jessecasesphoto@gmail.com</a></div>
+  <small>© <span id="yr"></span> JCV Photography · Jesse Cases Villablanca</small>
+  <div class="placeholder-note">Drop your photos into the images/ folder to replace the placeholders.</div>
+</footer>
+
+<script>
+/* =========================================================
+   "JUST WORKS" GALLERY
+   NAME A FILE BY CATEGORY, drop it in images/, commit + push:
+       landscape-*.jpg  astro-*.jpg  nature-*.jpg  sunset-*.jpg  aerial-*.jpg
+   The rest of the name becomes the caption (astro-milky-way.jpg -> "Milky Way").
+   VIA ALPINA: put "via-alpina" in a filename and it ALSO shows on the Via Alpina page.
+   FEATURE: add "-feature" to pin a shot to the home page grid.
+   Reserved names: hero.jpg  about.jpg  alpina.jpg  alpina-map.png  movember-mo.png
+   >>> SET YOUR REPO NAME below if it isn't "jcv-photography".
+   ========================================================= */
+const REPO = { owner:"efficientlyjesse", name:"jcv-photography", branch:"main", dir:"images" };
+
+const CATS   = ["All","Landscapes","Astro","Nature","Sunrises & Sunsets","Aerial"];
+const PREFIX = { landscape:"Landscapes", astro:"Astro", nature:"Nature", sunset:"Sunrises & Sunsets", aerial:"Aerial" };
+const IMG_RE = /\.(jpe?g|png|webp|avif|gif)$/i;
+const VA_RE  = /via[-_]?alpina/i;
+const SKIP   = ["hero","about","alpina","alpina-map","movember","movember-mo"];
+
+const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1000&q=80`;
+const FALLBACK = [
+  {src:U("1506905925346-21bda4d32df4"),cat:"Landscapes",t:"Alpine Dawn",va:true},
+  {src:U("1464822759023-fed622ff2c3b"),cat:"Landscapes",t:"Mist on the Range",va:true},
+  {src:U("1469474968028-56623f02e42e"),cat:"Landscapes",t:"Valley Light",va:true},
+  {src:U("1483728642387-6c3bdd6c93e5"),cat:"Landscapes",t:"High Country"},
+  {src:U("1444703686981-a3abbc4d4fe3"),cat:"Astro",t:"Under the Stars"},
+  {src:U("1502134249126-9f3755a50d78"),cat:"Astro",t:"Galactic Core"},
+  {src:U("1419242902214-272b3f66ee7a"),cat:"Astro",t:"The Milky Way"},
+  {src:U("1534274988757-a28bf1a57c17"),cat:"Astro",t:"Night Watch"},
+  {src:U("1441974231531-c6227db76b6e"),cat:"Nature",t:"Forest Cathedral"},
+  {src:U("1426604966848-d7adac402bff"),cat:"Nature",t:"Green Expanse"},
+  {src:U("1500534314209-a25ddb2bd429"),cat:"Nature",t:"The Quiet Path"},
+  {src:U("1518495973542-4542c06a5843"),cat:"Nature",t:"Light Through Leaves"},
+  {src:U("1432405972618-c60b0225b8f9"),cat:"Nature",t:"Falling Water"},
+  {src:U("1416879595882-3373a0480b5b"),cat:"Nature",t:"Fern & Fog"},
+  {src:U("1470071459604-3b5ec3a7fe05"),cat:"Sunrises & Sunsets",t:"Fog & Fire",va:true},
+  {src:U("1495616811223-4d98c6e9c869"),cat:"Sunrises & Sunsets",t:"Last Light"},
+  {src:U("1472120435266-53107fd0c44a"),cat:"Sunrises & Sunsets",t:"Golden Hour"},
+  {src:U("1500382017468-9049fed747ef"),cat:"Sunrises & Sunsets",t:"Field at Dusk"},
+  {src:U("1500530855697-b586d89ba3ee"),cat:"Aerial",t:"From Above"},
+  {src:U("1502082553048-f009c37129b9"),cat:"Aerial",t:"Treetops"},
+  {src:U("1473773508845-188df298d2d1"),cat:"Aerial",t:"Coastline"},
+  {src:U("1542273917363-3b1817f69a2d"),cat:"Aerial",t:"Patterns of Earth"},
+];
+
+function catFromName(name){
+  const m = name.toLowerCase().match(/^([a-z]+)/);
+  return m ? (PREFIX[m[1]] || null) : null;
+}
+function titleFromName(name, cat){
+  let base = name.replace(IMG_RE,'').replace(/^(landscape|astro|nature|sunset|aerial)[-_ ]*/i,'');
+  base = base.replace(/\bfeature\b/gi,'');
+  base = base.replace(/[-_]+/g,' ').trim();
+  if(!base || /^\d+$/.test(base)) return cat || '';
+  return base.replace(/\b\w/g, c=>c.toUpperCase());
+}
+async function loadPhotos(){
+  try{
+    const url = `https://api.github.com/repos/${REPO.owner}/${REPO.name}/contents/${REPO.dir}?ref=${REPO.branch}`;
+    const res = await fetch(url, {headers:{Accept:"application/vnd.github+json"}});
+    if(!res.ok) throw new Error("no listing");
+    const files = await res.json();
+    const photos = files
+      .filter(f=>f.type==="file" && IMG_RE.test(f.name))
+      .filter(f=>!SKIP.includes(f.name.replace(IMG_RE,'').toLowerCase()))
+      .map(f=>{ const cat=catFromName(f.name); return {src:`${REPO.dir}/${f.name}`, cat, t:titleFromName(f.name,cat), va:VA_RE.test(f.name)}; })
+      .filter(p=>p.cat)
+      .sort((a,b)=>a.src.localeCompare(b.src, undefined, {numeric:true}));
+    return photos.length ? photos : FALLBACK.slice();
+  }catch(e){
+    return FALLBACK.slice();
+  }
+}
+
+function go(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
+  document.querySelectorAll('nav button[data-nav]').forEach(b=>b.classList.toggle('active',b.dataset.nav===page));
+  window.scrollTo({top:0,behavior:'instant'});
+  closeMenu();
+  onScroll();
+  // reveal any tiles already visible on the freshly shown page
+  setTimeout(()=>{
+    document.querySelectorAll('.page.active .tile.reveal:not(.revealed)').forEach(t=>{
+      const r=t.getBoundingClientRect();
+      if(r.top<window.innerHeight && r.bottom>0) t.classList.add('revealed');
+    });
+  },60);
+}
+function toggleMenu(){document.getElementById('nav').classList.toggle('open')}
+function closeMenu(){document.getElementById('nav').classList.remove('open')}
+
+/* ---------- SCROLL REVEAL ---------- */
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('revealed'); revealObserver.unobserve(e.target); } });
+},{threshold:0.06, rootMargin:'0px 0px -30px 0px'});
+function observeTiles(){ document.querySelectorAll('.tile.reveal:not(.revealed)').forEach(t=>revealObserver.observe(t)); }
+
+let PHOTOS=[], current=[];
+function tile(p,extraClass,caption){
+  const t = caption!==undefined ? caption : p.t;
+  return `<div class="tile reveal ${extraClass||''}" onclick="openLb('${encodeURIComponent(p.src)}')">
+    <img src="${p.src}" loading="lazy" onerror="this.style.opacity=0" alt="${t}">
+    <div class="cap"><span>${t}</span></div>
+    <div class="shield"></div>
+  </div>`;
+}
+function renderFeatured(){
+  let feat = PHOTOS.filter(p=>/[-_]feature/i.test(p.src)).slice(0,6);
+  if(!feat.length){
+    const seen=new Set();
+    for(const p of PHOTOS){ if(!seen.has(p.cat)){seen.add(p.cat);feat.push(p);} if(feat.length>=5)break; }
+  }
+  document.getElementById('featGrid').innerHTML = feat.map(p=>tile(p)).join('');
+  observeTiles();
+}
+function buildFilters(){
+  const present = CATS.filter(c=>c==="All"||PHOTOS.some(p=>p.cat===c));
+  document.getElementById('filters').innerHTML = present.map((c,i)=>
+    `<button class="${i===0?'active':''}" onclick="filter('${c}',this)">${c}</button>`).join('');
+}
+const HEIGHTS=['g-tall','g-short','','g-short','g-tall',''];
+function renderGallery(list){
+  document.getElementById('galleryGrid').innerHTML = list.map((p,i)=>tile(p,HEIGHTS[i%HEIGHTS.length])).join('');
+  observeTiles();
+}
+function filter(cat,btn){
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  current = cat==="All"?PHOTOS.slice():PHOTOS.filter(p=>p.cat===cat);
+  renderGallery(current);
+}
+function renderViaAlpina(){
+  const list = PHOTOS.filter(p=>p.va);
+  const grid = document.getElementById('vaGrid');
+  if(!list.length){
+    grid.innerHTML = '<div class="va-empty">Photos will appear here once you add files with <b>via-alpina</b> in the name.</div>';
+    return;
+  }
+  grid.innerHTML = list.map((p,i)=>{
+    const cap = p.t.replace(/^via\s*alpina\s*/i,'').trim() || p.cat;
+    return tile(p, HEIGHTS[i%HEIGHTS.length], cap);
+  }).join('');
+  observeTiles();
+}
+
+/* ---------- LIGHTBOX ---------- */
+let lbList=[], lbIdx=0;
+function openLb(encSrc){
+  const src = decodeURIComponent(encSrc);
+  const va = PHOTOS.filter(p=>p.va);
+  const vaActive = document.getElementById('via-alpina').classList.contains('active');
+  if(vaActive && va.some(p=>p.src===src)) lbList = va;
+  else if(current.length && current.some(p=>p.src===src)) lbList = current;
+  else lbList = PHOTOS;
+  lbIdx = lbList.findIndex(p=>p.src===src);
+  if(lbIdx<0) lbIdx=0;
+  showLb();
+  document.getElementById('lb').classList.add('open');
+}
+function showLb(){
+  const p=lbList[lbIdx];
+  const img=document.getElementById('lbImg');
+  img.onerror=null;
+  img.src=p.src;
+  const title = p.t || p.cat;
+  document.getElementById('lbCap').textContent = p.t ? `${p.t} — ${p.cat}` : p.cat;
+  const buy = document.getElementById('lbBuy');
+  const subject = encodeURIComponent(`Print order — ${title}`);
+  const body = encodeURIComponent(`Hi Jesse,\n\nI'd like to order a print of "${title}"${p.va ? ' (from the Via Alpina series)' : ''}.\n\nThanks!`);
+  buy.href = `mailto:jessecasesphoto@gmail.com?subject=${subject}&body=${body}`;
+  // preload the next and previous images so arrowing is instant
+  [lbIdx+1, lbIdx-1].forEach(i=>{
+    const q = lbList[(i+lbList.length)%lbList.length];
+    if(q){ const im = new Image(); im.src = q.src; }
+  });
+}
+function lbStep(d){lbIdx=(lbIdx+d+lbList.length)%lbList.length;showLb()}
+function closeLb(){document.getElementById('lb').classList.remove('open')}
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lb').classList.contains('open'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowRight')lbStep(1);
+  if(e.key==='ArrowLeft')lbStep(-1);
+});
+
+/* ---------- NAV SCROLL + BACK TO TOP ---------- */
+function onScroll(){
+  const scrolled = window.scrollY>40 || !document.getElementById('home').classList.contains('active');
+  document.getElementById('hdr').classList.toggle('scrolled', scrolled);
+  document.getElementById('toTop').classList.toggle('show', window.scrollY>500);
+}
+window.addEventListener('scroll',onScroll);
+onScroll();
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* Make the whole fundraiser card clickable (opens the Via Alpina page) */
+document.querySelectorAll('.fund-card').forEach(c=>c.addEventListener('click',()=>go('via-alpina')));
+
+/* ---------- LIGHT IMAGE PROTECTION (deterrent only) ---------- */
+document.addEventListener('contextmenu',e=>{const t=e.target;if(t.tagName==='IMG'||t.classList.contains('shield')||t.classList.contains('lb-shield'))e.preventDefault();});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
+
+/* ---------- LOADING SPLASH ---------- */
+function reveal(){
+  document.body.classList.add('ready');
+  const s = document.getElementById('splash');
+  if(s) s.classList.add('hide');
+}
+window.addEventListener('load',()=>setTimeout(reveal,300));
+setTimeout(reveal,3200); // safety net
+
+/* ---------- CONTACT FORM (Web3Forms) ---------- */
+const cf = document.getElementById('contactForm');
+if(cf){
+  cf.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const status = document.getElementById('cfStatus');
+    const btn = cf.querySelector('button[type=submit]');
+    status.className='cf-status'; status.textContent='Sending…'; btn.disabled=true;
+    try{
+      const res = await fetch('https://api.web3forms.com/submit',{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify(Object.fromEntries(new FormData(cf).entries()))
+      });
+      const json = await res.json();
+      if(json.success){
+        status.className='cf-status ok';
+        status.textContent="Thanks — your message is on its way. I'll be in touch soon.";
+        cf.reset();
+      }else{
+        status.className='cf-status err';
+        status.textContent = json.message || 'Something went wrong — email jessecasesphoto@gmail.com directly.';
+      }
+    }catch(err){
+      status.className='cf-status err';
+      status.textContent='Network error — email jessecasesphoto@gmail.com directly.';
+    }
+    btn.disabled=false;
+  });
+}
+
+(async function init(){
+  PHOTOS = await loadPhotos();
+  current = PHOTOS.slice();
+  buildFilters();
+  renderFeatured();
+  renderGallery(current);
+  renderViaAlpina();
+})();
+
+const MOVEMBER_URL = "https://nz.movember.com/mospace/15362144";
+document.querySelectorAll('.donate-btn').forEach(a=>{
+  a.href = MOVEMBER_URL; a.target = "_blank"; a.rel = "noopener";
+});
+</script>
