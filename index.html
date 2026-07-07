@@ -1,18 +1,18 @@
-<!-- JCV Photography. Photos go in images/. Category prefix sets the gallery; add "via-alpina" to a filename to also show it on the Via Alpina page. -->
+<!-- 44 South Studio. Photos go in images/. Category prefix sets the gallery; add "via-alpina" to a filename to also show it on the Via Alpina page. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JCV Photography — Jesse Cases Villablanca</title>
+<title>44 South Studio — Jesse Cases Villablanca</title>
 <meta name="description" content="Landscape, astro and aerial photography by Jesse Cases Villablanca. Fine-art prints available.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='12'%20fill='%230a0b0d'/%3E%3Cpath%20d='M10%2048%20L26%2022%20L34%2034%20L41%2026%20L54%2048%20Z'%20fill='%23c9a86a'/%3E%3Ccircle%20cx='45'%20cy='16'%20r='4'%20fill='%23c9a86a'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://efficientlyjesse.github.io/jcv-photography/">
-<meta property="og:title" content="JCV Photography">
+<meta property="og:url" content="https://efficientlyjesse.github.io/44-south-studio/">
+<meta property="og:title" content="44 South Studio">
 <meta property="og:description" content="Landscape, astro and aerial photography by Jesse Cases Villablanca.">
-<meta property="og:image" content="https://efficientlyjesse.github.io/jcv-photography/images/hero.jpg">
+<meta property="og:image" content="https://efficientlyjesse.github.io/44-south-studio/images/hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="JCV Photography">
+<meta name="twitter:title" content="44 South Studio">
 <meta name="twitter:description" content="Landscape, astro and aerial photography by Jesse Cases Villablanca.">
-<meta name="twitter:image" content="https://efficientlyjesse.github.io/jcv-photography/images/hero.jpg">
+<meta name="twitter:image" content="https://efficientlyjesse.github.io/44-south-studio/images/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -121,13 +121,14 @@
   .tile.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
   .tile.reveal.revealed{opacity:1;transform:none}
   .feat-grid .tile:first-child{aspect-ratio:auto;min-height:100%}
-  .tile::before{content:"JCV";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.6rem;color:rgba(255,255,255,.08);letter-spacing:.2em;z-index:0}
+  .tile::before{content:"44S";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.6rem;color:rgba(255,255,255,.08);letter-spacing:.2em;z-index:0}
   .tile img{position:relative;z-index:1;transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .3s}
   .tile:hover img{transform:scale(1.07)}
   .tile .cap{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;padding:18px;
     background:linear-gradient(to top,rgba(8,9,11,.85),transparent 55%);opacity:0;transition:opacity .35s}
   .tile:hover .cap{opacity:1}
   .tile .cap span{font-family:var(--serif);font-size:1.15rem;letter-spacing:.02em}
+  .tile .shield{position:absolute;inset:0;z-index:3;cursor:pointer}
 
   .filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:30px 0 44px}
   .filters button{background:none;border:1px solid var(--line);color:var(--muted);padding:9px 20px;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.25s;font-family:var(--sans)}
@@ -148,7 +149,6 @@
   .lb img{max-width:88vw;max-height:76vh;width:auto;height:auto;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.6)}
   .lb-info{position:absolute;bottom:22px;left:0;right:0;text-align:center;padding:0 20px;z-index:2}
   .lb-shield{position:absolute;inset:0;z-index:1}
-  .tile .shield{position:absolute;inset:0;z-index:3;cursor:pointer}
   .lb-cap{color:var(--muted);font-family:var(--serif);font-size:1.2rem;letter-spacing:.03em}
   .lb-buy{display:inline-block;margin-top:10px;color:var(--accent);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--accent);padding:8px 18px;transition:.25s;cursor:pointer}
   .lb-buy:hover{background:var(--accent);color:#0a0b0d}
@@ -263,10 +263,10 @@
   }
 </style>
 
-<div id="splash"><div class="splash-brand">JCV<b>.</b> Photography</div></div>
+<div id="splash"><div class="splash-brand">44 South<b>.</b> Studio</div></div>
 
 <header id="hdr">
-  <div class="brand" onclick="go('home')">JCV<b>.</b> Photography</div>
+  <div class="brand" onclick="go('home')">44 South<b>.</b> Studio</div>
   <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
   </button>
@@ -287,7 +287,7 @@
   <div class="hero">
     <div class="bg"><img src="images/hero.jpg" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=2000&q=80'" alt=""></div>
     <div class="hero-inner">
-      <span class="kicker hero-brand">JCV Photography</span>
+      <span class="kicker hero-brand">44 South Studio</span>
       <h1>Mountains, stars, and the long walk between them</h1>
       <p>Landscape, astro and aerial photography by Jesse Cases Villablanca.<br><span style="font-size:.85rem"><a href="mailto:jessecasesphoto@gmail.com" style="color:var(--accent)">For prints &amp; inquiries, email <span style="text-decoration:underline">jessecasesphoto@gmail.com</span></a></span></p>
       <div class="hero-btns">
@@ -435,7 +435,7 @@
       <p class="contact-sub">Let me know which image you're interested in (and the size or use you have in mind) — it lands straight in my inbox.</p>
       <form id="contactForm" class="contact-form">
         <input type="hidden" name="access_key" value="c1216be3-a212-4dbf-8a88-d4cc56e1243b">
-        <input type="hidden" name="subject" value="New inquiry from JCV Photography">
+        <input type="hidden" name="subject" value="New inquiry from 44 South Studio">
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
         <div class="cf-row">
           <input type="text" name="name" placeholder="Your name" required>
@@ -467,15 +467,16 @@
 <div class="grain"></div>
 
 <footer>
-  <div class="brand">JCV<b>.</b> Photography</div>
+  <div class="brand">44 South<b>.</b> Studio</div>
   <div class="links">
     <button onclick="go('home')">Home</button>
     <button onclick="go('galleries')">Galleries</button>
     <button onclick="go('about')">About</button>
     <button onclick="go('fundraisers')">Fundraisers</button>
+    <button onclick="go('prints')">Prints</button>
   </div>
   <div style="margin:2px 0 14px"><a href="mailto:jessecasesphoto@gmail.com" style="color:var(--accent);font-size:.8rem;letter-spacing:.06em">Prints &amp; inquiries — jessecasesphoto@gmail.com</a></div>
-  <small>© <span id="yr"></span> JCV Photography · Jesse Cases Villablanca</small>
+  <small>© <span id="yr"></span> 44 South Studio · Jesse Cases Villablanca</small>
   <div class="placeholder-note">Drop your photos into the images/ folder to replace the placeholders.</div>
 </footer>
 
@@ -488,9 +489,9 @@
    VIA ALPINA: put "via-alpina" in a filename and it ALSO shows on the Via Alpina page.
    FEATURE: add "-feature" to pin a shot to the home page grid.
    Reserved names: hero.jpg  about.jpg  alpina.jpg  alpina-map.png  movember-mo.png
-   >>> SET YOUR REPO NAME below if it isn't "jcv-photography".
+   >>> SET YOUR REPO NAME below if it isn't "44-south-studio".
    ========================================================= */
-const REPO = { owner:"efficientlyjesse", name:"jcv-photography", branch:"main", dir:"images" };
+const REPO = { owner:"efficientlyjesse", name:"44-south-studio", branch:"main", dir:"images" };
 
 const CATS   = ["All","Landscapes","Astro","Nature","Sunrises & Sunsets","Aerial"];
 const PREFIX = { landscape:"Landscapes", astro:"Astro", nature:"Nature", sunset:"Sunrises & Sunsets", aerial:"Aerial" };
@@ -559,7 +560,6 @@ function go(page){
   window.scrollTo({top:0,behavior:'instant'});
   closeMenu();
   onScroll();
-  // reveal any tiles already visible on the freshly shown page
   setTimeout(()=>{
     document.querySelectorAll('.page.active .tile.reveal:not(.revealed)').forEach(t=>{
       const r=t.getBoundingClientRect();
@@ -649,7 +649,6 @@ function showLb(){
   const subject = encodeURIComponent(`Print order — ${title}`);
   const body = encodeURIComponent(`Hi Jesse,\n\nI'd like to order a print of "${title}"${p.va ? ' (from the Via Alpina series)' : ''}.\n\nThanks!`);
   buy.href = `mailto:jessecasesphoto@gmail.com?subject=${subject}&body=${body}`;
-  // preload the next and previous images so arrowing is instant
   [lbIdx+1, lbIdx-1].forEach(i=>{
     const q = lbList[(i+lbList.length)%lbList.length];
     if(q){ const im = new Image(); im.src = q.src; }
